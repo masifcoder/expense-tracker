@@ -1,9 +1,21 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\DashboardController;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
+// redirect login or dashboard 
+Route::get("/", function(){
 
+    // check user is logged in or not
+    if(Auth::check() == false) {
+       return redirect("/login");
+    } else {
+       return redirect("/dashboard");
+    }
+
+});
 
 
 // guest routes
@@ -17,4 +29,16 @@ Route::middleware("guest")->group(function(){
     Route::post("/register", [AuthController::class, "register"])->name("register_user");
     Route::post("/login", [AuthController::class, "login"])->name("login_user");
 
+});
+
+
+// authenticated routes
+Route::middleware("auth")->group( function() {
+
+    // show dashboard
+    Route::get("/dashboard", [DashboardController::class, "index"])->name("dashboard.index");
+
+    // logout route
+    Route::get("/logout", [AuthController::class, "logout"])->name("auth.logout");
+    
 });

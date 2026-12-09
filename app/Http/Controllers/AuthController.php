@@ -4,8 +4,10 @@ namespace App\Http\Controllers;
 
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rules\Password;
+use League\CommonMark\Extension\SmartPunct\ReplaceUnpairedQuotesListener;
 
 class AuthController extends Controller
 {
@@ -52,9 +54,31 @@ class AuthController extends Controller
 
     }
 
-    public function login() {
+    public function login(Request $request) {
 
+        $data = $request->validate([
+            'email' => ['required', 'email'],
+            'password' => ['required']
+        ]);
+
+        // login attemp
+        if( !Auth::attempt($data) ) {
+            return back()->withErrors(['email' => 'Email or password is wrong.']);
+        } 
+
+        // if login is successfull
+        $request->session()->regenerate();
+        return redirect()->route("dashboard.index");
 
     }
+
+    public function logout(Request $request)
+    {
+        Auth::logout();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+        return redirect()->route('show_login_form');
+    }
+
 
 }
