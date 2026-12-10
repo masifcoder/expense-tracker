@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\DashboardController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
@@ -40,5 +41,15 @@ Route::middleware("auth")->group( function() {
 
     // logout route
     Route::get("/logout", [AuthController::class, "logout"])->name("auth.logout");
+
+
+    // categories routes
+    Route::get("/categories", [CategoryController::class, "index"])->name("categories.index");
+    Route::get("/categories/create", [CategoryController::class, "create"])->name("categories.create");
+    Route::post("/categories/store", [CategoryController::class, "store"])->name("categories.store");
+
+    // delete a category
+    Route::delete('/categories/destroy/{id}', [CategoryController::class, "destroy"])->name("categories.destroy");
+
     
 });

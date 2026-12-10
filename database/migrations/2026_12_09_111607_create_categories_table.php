@@ -13,11 +13,11 @@ return new class extends Migration
     {
         Schema::create('categories', function (Blueprint $table) {
             $table->id();
-            $table->foreignId("user_id")->constrained()->cascadeOnDelete();
+            $table->foreignId("user_id")->constrained()->cascadeOnDelete(); // when user delete its categories also deleted
             $table->string("name");
             $table->enum('type', ['income', 'expense']);
             $table->timestamps();
-            $table->unique(['user_id', 'name', 'type']);
+            $table->unique(['user_id', 'name', 'type']); // category name should be uniqe for each user in specific type
         });
     }
 

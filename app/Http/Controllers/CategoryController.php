@@ -2,7 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Category;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Validation\Rule;
 
 class CategoryController extends Controller
 {
@@ -11,7 +14,12 @@ class CategoryController extends Controller
      */
     public function index()
     {
-        //
+
+        $categories = Auth::user()->categories()->get();
+
+      //  dd($categories);
+
+        return view('category.index', compact("categories"));
     }
 
     /**
@@ -19,7 +27,7 @@ class CategoryController extends Controller
      */
     public function create()
     {
-        //
+        return view('category.create');
     }
 
     /**
@@ -27,7 +35,29 @@ class CategoryController extends Controller
      */
     public function store(Request $request)
     {
-        //
+    //    dd($request->type);
+
+    //    exit;
+
+        $data = $request->validate([
+            'name' => ['required', 'string', 'max:60', 'min:3', 
+                Rule::unique('categories', 'name')
+                    ->where('user_id', Auth::user()->id)
+                    ->where('type', $request->type)],
+            'type' => ['required', 'string', 'in:income,expense'],
+        ]);
+
+
+        // storing category by user id who is logged in
+        Category::create([
+            'name' => $data['name'],
+            'type' => $data['type'],
+            'user_id' => Auth::user()->id
+        ]);
+
+       // return back to categories page
+       return redirect()->route("categories.index")->with("success", "Category successfully created");
+
     }
 
     /**
@@ -59,6 +89,17 @@ class CategoryController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+       // check category is exists on that $id ? 
+        $category = Category::findOrfail($id);
+
+         // check if authenticated user/loggged in user is owner of the category which is being deleted
+         abort_unless($category->user_id === Auth::user()->id, 404);
+
+
+        $category->delete();
+
+// return back to categories page
+       return redirect()->route("categories.index")->with("success", "Category successfully deleted");
+
     }
 }
