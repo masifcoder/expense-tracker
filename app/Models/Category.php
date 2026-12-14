@@ -8,4 +8,11 @@ class Category extends Model
 {
     
     protected $fillable = ['name', 'type', 'user_id'];
+
+
+
+    public function transactions() {
+        return $this->hasMany(Transaction::class);
+    }
+
 }

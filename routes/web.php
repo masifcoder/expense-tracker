@@ -3,6 +3,7 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\TransactionController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -51,5 +52,9 @@ Route::middleware("auth")->group( function() {
     // delete a category
     Route::delete('/categories/destroy/{id}', [CategoryController::class, "destroy"])->name("categories.destroy");
 
+    // transactions routes
+    Route::get("/transactions", [TransactionController::class, "index"])->name("transactions.index");
+    Route::get("/transactions/create", [TransactionController::class, "create"])->name("transactions.create");
+    Route::post("/transactions/store", [TransactionController::class, "store"])->name("transactions.store");
     
 });

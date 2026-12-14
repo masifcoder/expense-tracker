@@ -32,7 +32,7 @@
                 <i class="bi bi-grid"></i> Dashboard
             </a>
 
-            <a href="#" class="nav-link">
+            <a href="{{ route("transactions.index") }}" class="nav-link">
                 <i class="bi bi-arrow-left-right"></i> Transactions
             </a>
 
