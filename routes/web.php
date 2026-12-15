@@ -56,5 +56,8 @@ Route::middleware("auth")->group( function() {
     Route::get("/transactions", [TransactionController::class, "index"])->name("transactions.index");
     Route::get("/transactions/create", [TransactionController::class, "create"])->name("transactions.create");
     Route::post("/transactions/store", [TransactionController::class, "store"])->name("transactions.store");
+
+    // get categories by its type
+    Route::get("/transactions/type", [TransactionController::class, 'getByType'])->name("transactions.cattype");
     
 });
