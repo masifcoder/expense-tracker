@@ -1,0 +1,30 @@
+<?php
+namespace App\Mail;
+
+use Illuminate\Mail\Mailable;
+use Illuminate\Mail\Mailables\Content;
+use Illuminate\Mail\Mailables\Envelope;
+
+class OtpMail extends Mailable
+{
+    public function __construct(
+        private string $name,
+        private string $code,
+    ) {}
+
+    public function envelope(): Envelope
+    {
+        return new Envelope(subject: 'Verify your email address');
+    }
+
+    public function content(): Content
+    {
+        return new Content(
+            view: 'emails.otp',
+            with: [
+                'recipientName' => $this->name,
+                'otp' => $this->code,
+            ],
+        );
+    }
+}
