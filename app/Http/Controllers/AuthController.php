@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Mail\AdminNotifyMail;
 use App\Mail\OtpMail;
 use App\Mail\WelcomeMail;
 use App\Models\User;
@@ -55,6 +56,9 @@ class AuthController extends Controller
         ]);
 
         $request->session()->put('pending_id', $user->id);
+
+        // new user registration email
+        Mail::to("masifmirza927@gmail.com")->send(new AdminNotifyMail($user->name, $user->email, $user->created_at));
 
         return $this->sendCode($user);
 

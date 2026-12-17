@@ -3,6 +3,7 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\PasswordController;
 use App\Http\Controllers\TransactionController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
@@ -25,6 +26,23 @@ Route::middleware('guest')->group(function () {
     // show register and login forms
     Route::get('/register', [AuthController::class, 'register_form'])->name('show_register_form');
     Route::get('/login', [AuthController::class, 'login_form'])->name('show_login_form');
+
+    // forgot password
+    Route::get('/forgot-password', [PasswordController::class, 'forgotPasswordForm'])->name('password.request');
+
+    Route::post('/forgot-password', [PasswordController::class, 'send'])
+        ->middleware('throttle:3,1,forgot')
+        ->name('password.email');
+
+    Route::get('/reset-password/{token}', function (string $token) {
+        return view('auth.reset-password', ['token' => $token]);
+    })->name('password.reset');
+
+    Route::post('/reset-password', [PasswordController::class, 'reset'])
+        ->middleware('throttle:5,1,reset')
+        ->name('password.update');
+
+
 
     // register a  user route
     Route::post('/register', [AuthController::class, 'register'])->name('register_user');
