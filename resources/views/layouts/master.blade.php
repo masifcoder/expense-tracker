@@ -28,15 +28,15 @@
         <div class="nav-label">Main Menu</div>
 
         <nav class="nav flex-column">
-            <a href="#" class="nav-link active">
+            <a href="{{ route("dashboard.index") }}" class="nav-link {{ request()->routeIs("dashboard.index") ? 'active' : '' }}">
                 <i class="bi bi-grid"></i> Dashboard
             </a>
 
-            <a href="{{ route("transactions.index") }}" class="nav-link">
+            <a href="{{ route("transactions.index") }}" class="nav-link {{ request()->routeIs("transactions.*") ? 'active' : '' }}">
                 <i class="bi bi-arrow-left-right"></i> Transactions
             </a>
 
-            <a href="{{ route("categories.index") }}" class="nav-link">
+            <a href="{{ route("categories.index") }}" class="nav-link {{ request()->routeIs("categories.*") ? 'active' : '' }}">
                 <i class="bi bi-tags"></i> Categories
             </a>
 

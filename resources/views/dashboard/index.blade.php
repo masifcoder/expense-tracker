@@ -26,7 +26,7 @@
                         <i class="bi bi-wallet2"></i>
                     </div>
                     <div class="text-muted mt-3">Total Balance</div>
-                    <div class="stat-value">Rs. 125,000</div>
+                    <div class="stat-value">Rs. {{ $totalBalance }}</div>
                     <small class="text-success">Available balance</small>
                 </div>
             </div>
@@ -37,7 +37,7 @@
                         <i class="bi bi-graph-up-arrow"></i>
                     </div>
                     <div class="text-muted mt-3">Total Income</div>
-                    <div class="stat-value">Rs. 180,000</div>
+                    <div class="stat-value">Rs. {{ $totalIncome }}</div>
                     <small class="text-success">This month</small>
                 </div>
             </div>
@@ -48,7 +48,7 @@
                         <i class="bi bi-graph-down-arrow"></i>
                     </div>
                     <div class="text-muted mt-3">Total Expenses</div>
-                    <div class="stat-value">Rs. 55,000</div>
+                    <div class="stat-value">Rs. {{ $totalExpense }}</div>
                     <small class="text-danger">This month</small>
                 </div>
             </div>
@@ -64,6 +64,18 @@
                 </div>
             </div>
 
+        </div>
+
+        <div class="row my-3">
+            <div class="col-md-4">
+                <div id="chart1" class="bg-white p-3"></div>
+            </div>
+            <div class="col-md-4">
+                <div></div>
+            </div>
+            <div class="col-md-4">
+                <div></div>
+            </div>
         </div>
 
         <!-- Transactions -->
@@ -121,3 +133,69 @@
 
     </main>
 @endsection
+
+
+@push('scripts')
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+    <script>
+        var options = {
+            series: [Number(@json($totalIncome)), Number(@json($totalExpense)), Number(@json($totalBalance))],
+            chart: {
+                type: 'donut',
+                width: 420,
+            },
+            labels: [
+                'Total Income',
+                'Total Expense',
+                'Total Balance',
+            ],
+            colors: ['#0EA5E9', '#14B8A6', '#F59E0B'],
+            plotOptions: {
+                pie: {
+                    // Round the corners of every slice (px)
+                    borderRadius: 12,
+                    // Leave a gap between adjacent slices (px)
+                    spacing: 5,
+                    donut: {
+                        size: '60%',
+                        labels: {
+                            show: true,
+                            total: {
+                                show: true,
+                                label: 'Total Orders',
+                            },
+                        },
+                    },
+                },
+            },
+            stroke: {
+                width: 0,
+            },
+            dataLabels: {
+                enabled: false,
+            },
+            legend: {
+                position: 'bottom',
+            },
+            title: {
+                text: 'Total Analytics',
+                align: 'left',
+            },
+            responsive: [{
+                breakpoint: 480,
+                options: {
+                    chart: {
+                        width: 320,
+                    },
+                },
+            }, ],
+        }
+
+        var chart = new ApexCharts(document.querySelector('#chart1'), options)
+        chart.render();
+
+
+
+
+    </script>
+@endpush
